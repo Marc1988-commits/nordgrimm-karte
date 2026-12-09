@@ -24,6 +24,7 @@ header h1{font-size:clamp(30px,5vw,48px);color:var(--gold)}
 header p{margin:4px 0 0;color:var(--dim);font-size:18px;max-width:54ch}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--gold);border-radius:3px;color:var(--ink);text-decoration:none;font:600 17px "Cormorant Garamond",serif;background:transparent;cursor:pointer}
+.extra .play{margin:0 8px 8px 0}
 .btn.main{background:var(--gold);color:#16130c}
 .btn:focus-visible,.chip:focus-visible,.pin:focus-visible,.rune:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 .bar{padding:6px max(4vw,16px) 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -131,7 +132,7 @@ footer{padding:20px max(4vw,16px) 36px;color:var(--dim);font-size:16px;border-to
 <script>
 {
 const BANDS=[["Der Bär von Nordgrimm","2026-11-01"],["Ylva – Die Schattenflüsterin","2026-12-04"],["Die Letzte vom Ring","2027-01-08"],["Hagal","2027-02-08"],["Runa","2027-03-08"],["Liv Sturmwacht","2027-04-08"],["Eichenhand","2027-05-08"],["Der Thron aus Knochen","2027-06-08"],["Die Glut","2027-07-08"],["Der Name unter dem Ring","2027-08-08"]];
-const SONGL={};const SONGS={ansturm:"Der Ansturm",baer:"Der Bär von Nordgrimm",ueberfall:"Der Überfall",nordpatrouille:"Die Nordpatrouille",toten:"Die Toten im Nebel",ichbinderbaer:"Ich bin der Bär",nordgrimm:"Nordgrimm",wirtshaus:"Wirtshaus"};
+const SONGL={};const SONGS={ansturm:"Der Ansturm",baer:"Der Bär von Nordgrimm",ueberfall:"Der Überfall",nordpatrouille:"Die Nordpatrouille",toten:"Die Toten im Nebel",ichbinderbaer:"Ich bin der Bär",nordgrimm:"Nordgrimm",wirtshaus:"Wirtshaus",ylvakrug:"Ylva im Rostigen Krug"};
 const BONUS={ambros:["Ambros",2,"2026-12-05"],askil:["Askil: Schwer ist nützlich",2,"2026-12-12"],veit:["Veit: Vierte Regel",2,"2026-12-19"],halvar:["Halvar: Hagebutten",2,"2026-12-26"],fenn:["Fenn: Zwei Verlobte",2,"2027-01-02"],orm:["Orm: Was Orm hörte",2,"2027-01-09"],naegel:["Zwanzig Nägel",3,"2027-01-16"],tran:["Tran",4,""],feierabend:["Feierabend",5,""],torvi:["Was Torvi nicht vergaß",6,""],steine:["Dreiundzwanzig Steine",7,""],fell:["Das Fell auf den Stufen",8,""],buch:["Ein Buch, das niemand las",9,""],pfeile:["Ein Arm voller Pfeile",10,""]};
 const P=[
 {id:"ruinen",n:"Die Halle der Eisenkönige",b:5,x:490,y:352,a:"r",img:"halle",gal:["fell"],song:"nordgrimm",bonus:"fell",
@@ -173,6 +174,10 @@ const P=[
  q:[2,"Kaltenbrück roch nach frischem Brot und feuchtem Holz, und Ylva hasste es mit dem ersten Atemzug."],
  look:"Der Hauptort an der Südbucht: Palisade, Dorftor, Nord- und Südtor, ein Wachturm am Nordtor, das Heilhaus, Gerlinds Langhaus und das Steinhütten-Viertel. Es riecht nach nasser Wolle, Rauch, Brot und Salz, im Heilhaus nach Essig und Thymian.",
  ev:[[1,"Hinter dem Dorftor wächst ein Lager, das zum Lazarett wird. Nacht für Nacht greifen die Toten an, bis zur Schlacht vor Kaltenbrück."],[2,"Ylva erwacht im Heilhaus. Dann kommen die Löschbrüder mit ihrem weißen Feuer."],[4,"Ein Wolfsschiff bringt einen Fremden ins Heilhaus."],[5,"Auf dem Wachturm am Nordtor zählt Runa."],[6,"Im dritten Winter kommt der schwarze Husten, und ein Visitator aus Lichtfeld stellt das Heilhaus in Frage."],[9,"In Arnes Steinhaus findet sich eine Kiste mit doppeltem Boden."],[10,"Das ganze Dorf hält den Rat in Gerlinds Langhaus. Am Südtor wird gekämpft."]]},
+{id:"krug",ph:"Rostiger Krug",n:"Zum Rostigen Krug",b:1,x:420,y:1430,a:"l",img:"krug",songs:["ylvakrug","wirtshaus"],
+ q:[1,"Nichts ist gewiss, außer dem Tod und dem schlechten Wein."],
+ look:"Die Schenke von Kaltenbrück, nah an der Bucht: niedrige, verrußte Balken, ein Herdfeuer, schwere Eichentische und Becher aus Ton und Holz. Über dem Schanktisch hängt ein alter eiserner Krug, längst rot vom Rost, denn Eisen hält auf Nordgrimm nicht. Hier trinkt der Bär, wenn die Nacht ruhig ist, und hier wird gesungen.",
+ ev:[[1,"Vor dem Ansturm teilen die Krieger von Kaltenbrück ihren letzten Wein und Branntwein. Was hier gesungen wird, erzählt das Lied „Wirtshaus“."]]},
 {id:"bucht",n:"Die Bucht",b:1,x:520,y:1495,a:"r",img:"bucht",song:"nordgrimm",
  q:[2,"Der Mond lag auf dem Wasser, auf den Dünen und dem bleichen Strandhafer, auf den Booten, die die Fischer kieloben auf den Sand gezogen hatten, und die Nebelsee schwieg."],
  look:"Glasklares Wasser, Dünen mit Strandhafer, Fischerhütten aus Treibholz und ein alter Salzspeicher. Hier legen die Schiffe aus den Südlanden an.",
@@ -193,7 +198,7 @@ const P=[
  q:[2,"Sie war elf, als sie ihrem Bruder in den Krieg nachlief."],
  look:"Ein schmaler Pass zwischen hohen dunklen Felswänden. Die Küstenstraße windet sich hinauf, am Weg liegen Steine mit Namen, unten im Dorf am Bach eine Hütte.",
  ev:[[2,"Hier fällt Askil, der älteste von Ylvas Brüdern."],[7,"Am Fuß des Passes lebt Gunnar Einarm. Und hier hielt ein junger Soldat einst die Linie."]]},
-{id:"marschhafen",img:"marschhafen",n:"Marschhafen",b:2,off:1,song:"wirtshaus",bonus:"veit",
+{id:"marschhafen",img:"marschhafen",n:"Marschhafen",b:2,off:1,bonus:"veit",
  q:[2,"»Lauf!« Sie rannte."],
  look:"Eine Stadt aus Backstein mit Kanälen, Gassen, Dächern und einem Fischmarkt. Wer flink ist, kommt hier über die Dächer davon.",
  ev:[[2,"Hier verbrennen die Löschbrüder Veit. Später stirbt Halvar an der Trauer."]]},
@@ -255,7 +260,7 @@ function drawPins(){pinsG.innerHTML=P.filter(p=>!p.off).map(p=>{const st=state(p
 function drawRunes(){runesG.innerHTML=RUNES.map((r,i)=>`<g class="rune${found.has(i)?" got":""}" data-r="${i}" tabindex="0" role="button" aria-label="Rune" transform="translate(${r[1]},${r[2]})"><circle class="hit" r="24"/><text text-anchor="middle" y="9">${r[0]}</text></g>`).join("");
  const n=found.size;$("runecount").textContent=n===0?"Sechs Runen sind irgendwo auf der Karte versteckt. Halte die Augen offen.":n<6?`Du hast ${n} von 6 Runen gefunden: ${[...found].sort().map(i=>RUNES[i][0]).join(" ")}`:"Alle sechs Runen gefunden: ᚢ ᚱ ᚷ ᛚ ᚢ ᛏ";
  const c=$("runecard");if(n===6){c.className="show";c.innerHTML=`<h3>URGLUT</h3><p>Das heilige erste Feuer. Es heilt und weiht Waffen, und eine Klinge, die in Urglut gehärtet wurde, rostet auf Nordgrimm nicht. Wer ihre Asche trägt, trägt die Insel mit sich.</p><p class="locked">Du hast das Rätsel gelöst. Schreib „Urglut“ unter einen Beitrag von @nordgrimmsaga, damit wir wissen, dass du hier warst.</p>`}else c.className=""}
-function song(k){return k?`<button class="btn" id="play" data-s="${k}">▶ Song zum Ort: „${SONGS[k]}“</button>`:""}
+function song(k){return k?`<button class="btn play" data-s="${k}">▶ Song zum Ort: „${SONGS[k]}“</button>`:""}
 function bonusLine(k){if(!k)return"";const b=BONUS[k];if(b[1]>level)return"";const live=b[2]&&dt(b[2])<=today;
  return `<p style="margin-top:12px">Bonuskapitel „${b[0]}“ ${live?`<a href="https://www.instagram.com/nordgrimmsaga">gratis auf Instagram lesen</a>`:b[2]?`erscheint am ${fmtD(b[2])} auf Instagram`:"folgt auf Instagram"}.</p>`}
 function show(id,push){const p=P.find(q=>q.id===id);if(!p)return;cur=id;drawPins();stop();const st=state(p),B=BANDS[p.b-1];
@@ -267,7 +272,7 @@ function show(id,push){const p=P.find(q=>q.id===id);if(!p)return;cur=id;drawPins
   h+=`<h2>${p.n}</h2>`+(p.q&&p.q[0]<=level?`<blockquote>${p.q[1]}<cite>aus Band ${p.q[0]}, „${BANDS[p.q[0]-1][0]}“</cite></blockquote>`:"")+
   (p.gal?`<div class="thumbs">${[p.img,...p.gal].map(g=>`<button data-g="${g}" aria-label="Bild ansehen"><img src="bilder/${g}.jpg" alt=""></button>`).join("")}</div>`:"")+
   `<h3>So sieht es hier aus</h3><p>${p.look}</p><h3>Was hier geschah</h3>`+(ev.length?ev.map(e=>`<div class="ev"><b>Band ${e[0]}</b>${e[1]}</div>`).join(""):`<p class="locked">Noch nichts, das du schon wissen darfst.</p>`)+
-  (more?`<p class="locked">In späteren Bänden kehrt die Geschichte hierher zurück.</p>`:"")+bonusLine(p.bonus)+`<div class="extra">${song(p.song)}</div>`}
+  (more?`<p class="locked">In späteren Bänden kehrt die Geschichte hierher zurück.</p>`:"")+bonusLine(p.bonus)+`<div class="extra">${(p.songs||[p.song]).map(song).join("")}</div>`}
  h+=`<div class="extra"><a class="btn main" href="https://www.amazon.de/dp/B0HPGRR3NC">Zur Saga bei Amazon</a></div>`;
  pin.innerHTML=h;panel.classList.add("open");pin.scrollTop=0;
  if(push)try{history.replaceState(null,"","#"+id)}catch(e){}}
@@ -288,8 +293,8 @@ document.addEventListener("click",e=>{const t=e.target;
  const r=t.closest(".rune");if(r){found.add(+r.dataset.r);LS("ng-runes",[...found].join(","));drawRunes();return}
  const g=t.closest("[data-g]");if(g){const im=$("bigimg");if(im)im.src=`bilder/${g.dataset.g}.jpg`;return}
  if(t.closest("#cl")){stop();panel.classList.remove("open");cur=null;drawPins();return}
- const pl=t.closest("#play");if(pl){if(audio){stop();pl.textContent=`▶ Song zum Ort: „${SONGS[pl.dataset.s]}“`;return}
-  audio=new Audio(`audio/${pl.dataset.s}.mp3`);audio.play().then(()=>{pl.textContent="■ Musik anhalten"}).catch(()=>{pl.textContent="Musik konnte nicht starten";audio=null});
+ const pl=t.closest(".play");if(pl){const was=audio&&audio._s===pl.dataset.s;if(audio){stop();document.querySelectorAll(".play").forEach(b=>b.textContent=`▶ Song zum Ort: „${SONGS[b.dataset.s]}“`);if(was)return}
+  audio=new Audio(`audio/${pl.dataset.s}.mp3`);audio._s=pl.dataset.s;audio.play().then(()=>{pl.textContent="■ Musik anhalten"}).catch(()=>{pl.textContent="Musik konnte nicht starten";audio=null});
   audio.onended=()=>{audio=null;pl.textContent=`▶ Song zum Ort: „${SONGS[pl.dataset.s]}“`};return}
  const ed=t.closest(".edge");if(ed){$("sued").scrollIntoView({behavior:"smooth",block:"center"});return}
  const p=t.closest("[data-id]");if(p)show(p.dataset.id,true)});
