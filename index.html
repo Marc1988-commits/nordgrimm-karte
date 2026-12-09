@@ -132,7 +132,7 @@ footer{padding:20px max(4vw,16px) 36px;color:var(--dim);font-size:16px;border-to
 <script>
 {
 const BANDS=[["Der Bär von Nordgrimm","2026-11-01"],["Ylva – Die Schattenflüsterin","2026-12-04"],["Die Letzte vom Ring","2027-01-08"],["Hagal","2027-02-08"],["Runa","2027-03-08"],["Liv Sturmwacht","2027-04-08"],["Eichenhand","2027-05-08"],["Der Thron aus Knochen","2027-06-08"],["Die Glut","2027-07-08"],["Der Name unter dem Ring","2027-08-08"]];
-const SONGL={};const SONGS={ansturm:"Der Ansturm",baer:"Der Bär von Nordgrimm",ueberfall:"Der Überfall",nordpatrouille:"Die Nordpatrouille",toten:"Die Toten im Nebel",ichbinderbaer:"Ich bin der Bär",nordgrimm:"Nordgrimm",wirtshaus:"Wirtshaus",ylvakrug:"Ylva im Rostigen Krug",ausgaenge:"Zähl die Ausgänge",schwer:"Schwer ist nützlich"};
+const SONGL={};const SONGS={ansturm:"Der Ansturm",baer:"Der Bär von Nordgrimm",ueberfall:"Der Überfall",nordpatrouille:"Die Nordpatrouille",toten:"Die Toten im Nebel",ichbinderbaer:"Ich bin der Bär",nordgrimm:"Nordgrimm",wirtshaus:"Wirtshaus",ylvakrug:"Ylva im Rostigen Krug",ausgaenge:"Zähl die Ausgänge",schwer:"Schwer ist nützlich",zaehlen:"Wer zählt, irrt sich nicht"};
 const BONUS={ambros:["Ambros",2,"2026-12-05"],askil:["Askil: Schwer ist nützlich",2,"2026-12-12"],veit:["Veit: Vierte Regel",2,"2026-12-19"],halvar:["Halvar: Hagebutten",2,"2026-12-26"],fenn:["Fenn: Zwei Verlobte",2,"2027-01-02"],orm:["Orm: Was Orm hörte",2,"2027-01-09"],naegel:["Zwanzig Nägel",3,"2027-01-16"],tran:["Tran",4,""],feierabend:["Feierabend",5,""],torvi:["Was Torvi nicht vergaß",6,""],steine:["Dreiundzwanzig Steine",7,""],fell:["Das Fell auf den Stufen",8,""],buch:["Ein Buch, das niemand las",9,""],pfeile:["Ein Arm voller Pfeile",10,""]};
 const P=[
 {id:"ruinen",n:"Die Halle der Eisenkönige",b:5,x:490,y:352,a:"r",img:"halle",gal:["fell"],bonus:"fell",
@@ -210,7 +210,7 @@ const P=[
  q:[4,"Haldersund brannte, als Hagal zum ersten Mal Arne Wolfsbrandt sah, und er hätte ihn fast erschlagen."],
  look:"Eine reiche Hafenstadt an der Nordküste der Südlande, mit steinernem Hafen und Lagerhäusern voller Pelze, Bernstein und Wein.",
  ev:[[1,"Hagal erinnert Arne daran, dass er ihm in Haldersund das Leben gerettet hat."],[4,"Zehn Jahre vor der Landung brennt die Stadt, und Arne und Hagal begegnen sich zum ersten Mal."]]},
-{id:"ostkueste",img:"ostkueste",n:"Die Ostküste",b:5,off:1,
+{id:"ostkueste",img:"ostkueste",song:"zaehlen",n:"Die Ostküste",b:5,off:1,
  q:[5,"»Wer zählt, irrt sich nicht.«"],
  look:"Marschland, Eschen und Erlen am Waldrand, eine graue Burg mit vier Türmen auf einem Hügel: das Land des Grafen von Eskeholm. Runas Heimat.",
  ev:[[5,"Runas Vater ist der Jäger des Grafen und bringt ihr das Zählen bei, bevor sie lesen kann."]]},
