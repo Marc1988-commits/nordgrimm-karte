@@ -106,7 +106,7 @@ footer{padding:20px max(4vw,16px) 36px;color:var(--dim);font-size:16px;border-to
  #reader{display:grid;grid-template-columns:repeat(5,1fr)}
  #reader>span{grid-column:1/-1}
  header p{font-size:17px}
- aside{position:fixed;left:0;right:0;bottom:0;max-height:62vh;overflow:auto;border:0;border-top:2px solid var(--gold);transform:translateY(105%);transition:transform .25s ease;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
+ aside{position:fixed;left:0;right:0;bottom:0;max-height:70vh;overflow:auto;border:0;border-top:2px solid var(--gold);transform:translateY(105%);transition:transform .25s ease;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}
  aside.open{transform:none}
  .panel{position:static;max-height:none;overflow:visible}
  .close{display:inline-flex;position:absolute;top:10px;right:10px;background:#11191dd9;z-index:2}
@@ -280,10 +280,10 @@ function setVB(v){vb=v;svg.setAttribute("viewBox",v.map(n=>n.toFixed(1)).join(" 
 function aim(p){const w=1080/2.2,h=1920/2.2,cl=(a,b)=>Math.max(0,Math.min(a,b));return[cl(p.x-w/2,1080-w),cl(p.y-h*(mob()?.17:.5),1920-h),w,h]}
 let zt=0;function zoomTo(t,ms,cb){const id=++zt;if(still()||!ms){setVB(t);cb&&cb();return}const s0=vb.slice(),t0=performance.now();
  const step=n=>{if(id!==zt)return;let k=Math.min(1,(n-t0)/ms);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;setVB(s0.map((a,i)=>a+(t[i]-a)*k));if(k<1)requestAnimationFrame(step);else cb&&cb()};requestAnimationFrame(step)}
-function go(id){const p=P.find(q=>q.id===id);if(!p)return;if(p.off){zoomTo(FULL,500);show(id,true);return}
+function go(id){const p=P.find(q=>q.id===id);if(!p)return;if(p.off||!mob()){zoomTo(FULL,500);show(id,true);return}
  const r=wrap.getBoundingClientRect(),vis=r.bottom>80&&r.top<innerHeight-80;cur=id;drawPins();
- if(mob()&&vis&&!still())scrollTo({top:r.top+scrollY,behavior:"smooth"});
- zoomTo(aim(p),vis?750:0,()=>{if(cur===id)show(id,true)})}
+ const t=aim(p);if(mob()&&vis&&!still())scrollTo({top:r.top+scrollY+(p.y-t[1])/t[3]*r.height-innerHeight*.14,behavior:"smooth"});
+ zoomTo(t,vis?750:0,()=>{if(cur===id)show(id,true)})}
 function drawRunes(){runesG.innerHTML=RUNES.map((r,i)=>`<g class="rune${found.has(i)?" got":""}" data-r="${i}" tabindex="0" role="button" aria-label="Rune" transform="translate(${r[1]},${r[2]})"><circle class="hit" r="24"/><text text-anchor="middle" y="9">${r[0]}</text></g>`).join("");
  const n=found.size;$("runecount").textContent=n===0?"Sechs Runen sind irgendwo auf der Karte versteckt. Halte die Augen offen.":n<6?`Du hast ${n} von 6 Runen gefunden: ${[...found].sort().map(i=>RUNES[i][0]).join(" ")}`:"Alle sechs Runen gefunden: ᚢ ᚱ ᚷ ᛚ ᚢ ᛏ";
  const c=$("runecard");if(n===6){c.className="show";c.innerHTML=`<h3>URGLUT</h3><p>Das heilige erste Feuer. Es heilt und weiht Waffen, und eine Klinge, die in Urglut gehärtet wurde, rostet auf Nordgrimm nicht. Wer ihre Asche trägt, trägt die Insel mit sich.</p><p class="locked">Du hast das Rätsel gelöst. Schreib „Urglut“ unter einen Beitrag von @nordgrimmsaga, damit wir wissen, dass du hier warst.</p>`}else c.className=""}
@@ -328,7 +328,7 @@ document.addEventListener("click",e=>{const t=e.target;
  const p=t.closest("[data-id]");if(p)go(p.dataset.id)});
 document.addEventListener("keydown",e=>{const k=e.target.closest&&e.target.closest(".pin,.rune");if(k&&(e.key==="Enter"||e.key===" ")){e.preventDefault();k.dispatchEvent(new MouseEvent("click",{bubbles:true}))}});
 render();
-const h0=location.hash.slice(1),p0=P.find(p=>p.id===h0);if(p0){if(!p0.off)setVB(aim(p0));show(h0)}
+const h0=location.hash.slice(1),p0=P.find(p=>p.id===h0);if(p0){if(!p0.off&&mob())setVB(aim(p0));show(h0)}
 addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(P.some(p=>p.id===k)&&k!==cur)go(k)});
 requestAnimationFrame(()=>{if(wrap.scrollWidth>wrap.clientWidth)wrap.scrollLeft=(wrap.scrollWidth-wrap.clientWidth)*.5});
 }
