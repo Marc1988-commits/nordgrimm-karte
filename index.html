@@ -40,7 +40,7 @@ main>div{width:min(56vw,calc(100svh*.5625),760px)}
 :root{--ps:1.15}
 .pi{transform:scale(calc(var(--ps) / var(--z,1)))}
 .mapwrap{position:relative;overflow:hidden}
-#fogG image{pointer-events:none}
+#fogG{pointer-events:none}
 .fogc{transition:opacity 1.4s ease}
 .fogc.gone{opacity:0}
 @media(prefers-reduced-motion:no-preference){.fogc .f1{animation:drift1 21s ease-in-out infinite alternate}.fogc .f2{animation:drift2 27s ease-in-out infinite alternate}}
@@ -183,7 +183,7 @@ const P=[
  q:[2,"Kaltenbrück roch nach frischem Brot und feuchtem Holz, und Ylva hasste es mit dem ersten Atemzug."],
  look:"Der Hauptort an der Südbucht: Palisade, Dorftor, Nord- und Südtor, ein Wachturm am Nordtor, das Heilhaus, Gerlinds Langhaus und das Steinhütten-Viertel. Es riecht nach nasser Wolle, Rauch, Brot und Salz, im Heilhaus nach Essig und Thymian.",
  ev:[[1,"Hinter dem Dorftor wächst ein Lager, das zum Lazarett wird. Nacht für Nacht greifen die Toten an, bis zur Schlacht vor Kaltenbrück."],[2,"Ylva erwacht im Heilhaus. Dann kommen die Löschbrüder mit ihrem weißen Feuer."],[4,"Ein Wolfsschiff bringt einen Fremden ins Heilhaus."],[5,"Auf dem Wachturm am Nordtor zählt Runa."],[6,"Im dritten Winter kommt der schwarze Husten, und ein Visitator aus Lichtfeld stellt das Heilhaus in Frage."],[9,"In Arnes Steinhaus findet sich eine Kiste mit doppeltem Boden."],[10,"Das ganze Dorf hält den Rat in Gerlinds Langhaus. Am Südtor wird gekämpft."]]},
-{id:"krug",ph:"Rostiger Krug",n:"Zum Rostigen Krug",b:1,x:420,y:1430,a:"l",img:"krug",songs:["ylvakrug","wirtshaus"],
+{id:"krug",py:62,lx:-140,ph:"Rostiger Krug",n:"Zum Rostigen Krug",b:1,x:420,y:1430,a:"l",img:"krug",songs:["ylvakrug","wirtshaus"],
  q:[1,"Nichts ist gewiss, außer dem Tod und dem schlechten Wein."],
  look:"Die Schenke von Kaltenbrück, nah an der Bucht: niedrige, verrußte Balken, ein Herdfeuer, schwere Eichentische und Becher aus Ton und Holz. Über dem Schanktisch hängt ein alter eiserner Krug, längst rot vom Rost, denn Eisen hält auf Nordgrimm nicht. Hier trinkt der Bär, wenn die Nacht ruhig ist, und hier wird gesungen.",
  ev:[[1,"Vor dem Ansturm teilen die Krieger von Kaltenbrück ihren letzten Wein und Branntwein. Was hier gesungen wird, erzählt das Lied „Wirtshaus“."]]},
@@ -263,16 +263,17 @@ const svg=$("map"),panel=$("panel"),pin=$("pin"),wrap=$("wrap");
 svg.innerHTML=`<image href="bilder/inselkarte.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
 <g transform="translate(540,1790)" class="edge" data-edge="sued" role="button" tabindex="0"><rect x="-210" y="-30" width="420" height="46" rx="4" fill="#0e171ccc" stroke="#c9a45c"/><text y="2" text-anchor="middle" font-size="24" fill="#e7dcc0" stroke-width="0">↓ Zu den Südlanden, 5–7 Tage</text></g>
 <g transform="translate(1000,1100)" class="edge" data-edge="ost" role="button" tabindex="0"><rect x="-150" y="-30" width="150" height="70" rx="4" fill="#0e171ccc" stroke="#c9a45c"/><text x="-75" y="-2" text-anchor="middle" font-size="22" fill="#e7dcc0" stroke-width="0">Skarnküste →</text><text x="-75" y="28" text-anchor="middle" font-size="18" fill="#c9a45c" stroke-width="0">9 Tage</text></g>
-<g id="fogG"></g><g id="route"></g><g id="runesG"></g><g id="pins"></g>`;
+<defs><radialGradient id="fgr"><stop offset="0" stop-color="#e4e8e6" stop-opacity=".78"/><stop offset=".45" stop-color="#d4dad8" stop-opacity=".5"/><stop offset="1" stop-color="#c8cfcd" stop-opacity="0"/></radialGradient></defs><g id="fogG"></g><g id="route"></g><g id="runesG"></g><g id="pins"></g>`;
 const fogG=svg.querySelector("#fogG"),pinsG=svg.querySelector("#pins"),routeG=svg.querySelector("#route"),runesG=svg.querySelector("#runesG");
 const state=p=>p.b>released?"future":p.b>level?"unread":"open";
 let _rw=innerWidth;addEventListener("resize",()=>{if(innerWidth!==_rw){_rw=innerWidth;drawPins()}});
-function drawPins(){pinsG.innerHTML=P.filter(p=>!p.off).map(p=>{const st=state(p),ps=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ps"))||1,lab=st==="open"?((ps>1.4&&p.ph)||p.s||p.n):"Band "+p.b,w=(lab.length*21+30)*ps,l=p.a==="l",fit=l?p.x-w>0:p.x+w<1080,cx=Math.max(w/2-20,Math.min(p.x,1100-w/2)),tx=fit?(l?-24:24):(cx-p.x)/ps,ty=fit?10:(p.py||58),ta=fit?(l?"end":"start"):"middle";
+function drawPins(){pinsG.innerHTML=P.filter(p=>!p.off).map(p=>{const st=state(p),ps=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ps"))||1,lab=st==="open"?((ps>1.4&&p.ph)||p.s||p.n):"Band "+p.b,w=(lab.length*21+30)*ps,l=p.a==="l",fit=l?p.x-w>0:p.x+w<1080,cx=Math.max(w/2-20,Math.min(p.x,1100-w/2)),tx=fit?(l?-24:24):(p.lx??(cx-p.x)/ps),ty=fit?10:(p.py||58),ta=fit?(l?"end":"start"):"middle";
  return `<g class="pin${st!=="open"?" sealed":""}${cur===p.id?" on":""}" data-id="${p.id}" tabindex="0" role="button" aria-label="${st==="open"?p.n:"Versiegelter Ort, Band "+p.b}" transform="translate(${p.x},${p.y})"><g class="pi"><circle class="hit" r="40"/><circle class="ring" r="21"/><circle class="dot" r="12"/>${p.hide&&st==="open"?"":`<text x="${tx}" y="${ty}" text-anchor="${ta}">${lab}</text>`}</g></g>`}).join("")}
 function drawFog(){const want=new Set(P.filter(p=>!p.off&&state(p)!=="open").map(p=>p.id));
  fogG.querySelectorAll(".fogc").forEach(g=>{if(!want.has(g.dataset.f)&&!g.classList.contains("gone")){g.classList.add("gone");setTimeout(()=>g.remove(),1500)}});
  want.forEach(id=>{if(fogG.querySelector(`.fogc[data-f="${id}"]:not(.gone)`))return;const p=P.find(q=>q.id===id);
-  fogG.insertAdjacentHTML("beforeend",`<g class="fogc" data-f="${id}"><image class="f1" href="bilder/nebel1.png" x="${p.x-240}" y="${p.y-205}" width="480" height="410"/><image class="f2" href="bilder/nebel2.png" x="${p.x-185}" y="${p.y-160}" width="370" height="320" opacity=".85"/></g>`)})}
+  const E=(a)=>a.map(([dx,dy,rx,ry])=>`<ellipse cx="${p.x+dx}" cy="${p.y+dy}" rx="${rx}" ry="${ry}" fill="url(#fgr)"/>`).join("");
+  fogG.insertAdjacentHTML("beforeend",`<g class="fogc" data-f="${id}"><g class="f1">${E([[0,0,170,120],[-95,-40,130,85],[90,35,140,90],[-40,70,120,70]])}</g><g class="f2">${E([[60,-60,120,80],[-110,40,110,70],[20,20,150,95]])}</g></g>`)})}
 const FULL=[0,0,1080,1920];let vb=FULL.slice();
 const mob=()=>matchMedia("(max-width:699px)").matches,still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 function setVB(v){vb=v;svg.setAttribute("viewBox",v.map(n=>n.toFixed(1)).join(" "));const z=1080/v[2];svg.style.setProperty("--z",z.toFixed(3));wrap.classList.toggle("zoomed",z>1.02)}
