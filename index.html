@@ -121,7 +121,7 @@ footer{padding:20px max(4vw,16px) 36px;color:var(--dim);font-size:16px;border-to
 .qz-q{font:700 clamp(21px,3vw,26px)/1.2 Cinzel,Georgia,serif;color:var(--ink);margin:0 0 14px}
 .qz-a{display:grid;gap:8px}
 .qz-a button{text-align:left;min-height:52px;padding:10px 16px;border:1px solid #3d4038;background:#141c20;color:var(--ink);font:500 19px/1.3 "Cormorant Garamond",serif;border-radius:3px;cursor:pointer}
-.qz-a button:hover{border-color:var(--gold)}
+@media(hover:hover){.qz-a button:hover{border-color:var(--gold)}}.qz-a button:active{border-color:var(--gold);background:#1b252a}
 .qz-a button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 .qz-res{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
 .qz-res img{width:100%;display:block;border:1px solid var(--gold)}
@@ -132,6 +132,7 @@ footer{padding:20px max(4vw,16px) 36px;color:var(--dim);font-size:16px;border-to
 .qz-sz{border-left:2px solid var(--gold);padding:2px 0 2px 16px;margin:16px 0}.qz-sz h5{font:700 21px Cinzel,Georgia,serif;color:var(--gold);margin:2px 0 10px}.qz-sz p{font-style:italic}.qz-ort{display:block;width:100%;max-width:420px;margin:6px 0 12px;border:1px solid #3d4038}
 @media(max-width:699px){.qz-res{grid-template-columns:minmax(0,1fr)}.qz-res img{max-width:360px}}
 .qz-res .qz-wg{margin:4px 0 6px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}.qz-res .qz-wg dt{font:600 12px Cinzel,serif;letter-spacing:.08em;color:var(--gold,#c9a45c);text-transform:uppercase;padding-top:3px}.qz-res .qz-wg dd{margin:0}.qz-res .qz-spo{font-size:13px;opacity:.6;font-style:italic;margin-bottom:12px}
+.qz-back{background:none;border:0;color:var(--dim);font:500 16px "Cormorant Garamond",serif;margin-top:14px;cursor:pointer;padding:6px 0}.qz-back:hover{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -388,20 +389,20 @@ const C={
 const SZ={"arne": {"h": "Die letzte Nacht auf See", "s": ["In der letzten Nacht vor der Insel schlief Arne nicht. Er saß am Bug der Nordwind, die Knie an die Brust gezogen, und sah in den Nebel, der so dicht auf dem Wasser lag, dass man meinte, man könne darauf gehen.", "Er roch die Insel, bevor er sie sah. Nasses Moos, Harz, kalte Erde, und darunter etwas Älteres, das er nicht benennen konnte. Ihm wurde warm im Nacken, wie früher als Junge am Fjord, wenn er wusste, dass jemand hinter ihm stand.", "Ein Mädchen aus dem Unterdeck setzte sich neben ihn, in eine Decke gewickelt, die ihr bis zu den Füßen reichte. »Gibt es da drüben Bären?«, fragte sie.", "Arne sah auf die schwarze Linie, die langsam aus dem Nebel kam, und auf die Bäume darüber.", "»Bestimmt«, sagte er.", "Und er wusste nicht, warum er dabei lächelte."], "z": "Er roch die Insel, bevor er sie sah."}, "ylva": {"h": "Ein ehrlicher Dieb", "s": ["In Marschhafen schuldete ihr der halbe Fischmarkt Geld, und Ylva wusste von jedem, wie viel. Sie rechnete die Zinsen an den Fingern nach, während sie auf der Dachkante über dem Kanal saß, ein Stück Brot auf dem Knie, und unten die Händler die Köpfe einzogen, wenn sie ihren roten Zopf sahen.", "Als sie wieder hinsah, war das Brot weg.", "Auf dem Schornstein neben ihr saß ein Waschbär, das Brot in beiden Pfoten, und sah sie an, ohne jede Reue. Er hatte nicht gerannt. Er hatte nicht gezögert. Er hatte genau den Moment abgepasst, in dem sie einmal nicht hinsah.", "Ylva griff nicht nach ihrer Klinge. Sie lehnte sich zurück und betrachtete ihn mit etwas, das fast wie Achtung aussah.", "»Endlich«, sagte sie, »jemand in dieser Stadt, der sein Handwerk versteht.«", "Am nächsten Tag legte sie ihm ein zweites Stück hin. Zinsen bekam er keine. Er war schließlich Kollege."], "z": "»Endlich jemand in dieser Stadt, der sein Handwerk versteht.«"}, "liv": {"h": "Brot für zwei", "s": ["Der alte Fischer im Heilhaus fieberte seit drei Nächten, und Liv saß seit drei Nächten neben ihm. Sie wechselte das Leinen auf seiner Stirn, gab ihm Weidenrindentee in kleinen Schlucken und summte dabei ein Lied, dessen Worte sie längst vergessen hatte.", "Draußen vor der Tür hockte sein Enkel im Schnee. Er hatte nicht hereinkommen wollen, und er hatte nicht gehen wollen.", "Um Mitternacht schnitt Liv Brot und Käse, wie sie es immer tat, wenn eine Nacht lang wurde, und brachte die Hälfte hinaus. Der Junge nahm es, ohne aufzusehen.", "»Wird er sterben?«", "Liv sah zum Fenster. Der Frost hatte Muster auf das Glas gemalt, Linien, die sich verzweigten wie die Wurzeln einer Eiche, und sie blieben, während sie hinsah, und schmolzen nicht.", "»Nicht heute«, sagte sie. Sie wusste nicht, woher sie es wusste. Sie wusste es nur.", "Am Morgen verlangte der Alte nach Hering."], "z": "»Nicht heute«, sagte sie. Sie wusste nicht, woher sie es wusste."}, "runa": {"h": "Zweiundvierzig", "s": ["Jeden Morgen, bevor der Nebel von der Nordweide stieg, zählte Runa ihre Rinder. Sie ging an der Mauer aus Feldsteinen entlang, den Bogen über der Schulter, und machte für jedes Tier einen Strich in ihr Birkenrindenbuch. Einundvierzig. Seit zwei Jahren einundvierzig.", "An diesem Morgen waren es zweiundvierzig.", "Runa zählte noch einmal. Dann ein drittes Mal, langsam, mit dem Finger. Zweiundvierzig. Sie hatte sich noch nie verzählt, nicht bei Rindern und nicht bei Pfeilen, und sie fing nicht heute damit an.", "Hinter der braunen Kuh mit dem schiefen Horn lag etwas Kleines, Nasses im Gras und versuchte aufzustehen, und fiel wieder hin, und versuchte es wieder.", "Runa sah lange zu. Dann schrieb sie einen Strich in ihr Buch, einen neuen, etwas kleiner als die anderen.", "Wer sie an diesem Morgen gesehen hätte, hätte schwören können, dass sie lächelte. Aber es sah sie niemand. Und Runa hätte es abgestritten."], "z": "Sie hatte sich noch nie verzählt, und sie fing nicht heute damit an."}, "hagal": {"h": "Das Walross", "s": ["Im Rostigen Krug erzählte Hagal die Geschichte von dem Walross. Beim ersten Mal war es so groß wie ein Ochse gewesen. Beim fünften Mal so groß wie ein Boot. Heute Abend, sagten die Fischer, würde es wohl das ganze Langschiff verschlucken.", "Hagal saß am Tisch in der Mitte, das Fass neben sich, das er selbst vom Hafen heraufgetragen hatte, und erzählte in kurzen, schweren Sätzen. Er lächelte nicht. Er lächelte nie dabei. Gerade das machte die Leute verrückt vor Lachen.", "Später forderte ihn ein Junge aus dem Dorf zum Armdrücken heraus, dünn wie ein Weidenzweig und rot bis über die Ohren. Der ganze Krug sah zu.", "Hagal ächzte. Hagal stöhnte. Hagals Arm sank, Fingerbreit um Fingerbreit, bis sein Handrücken auf das Eichenholz schlug.", "Der Junge wurde an diesem Abend dreimal auf Schultern durch die Schenke getragen.", "Nur der Wirt hatte gesehen, wie Hagal dabei mit der freien Hand seinen Becher hielt, ohne einen Tropfen zu verschütten."], "z": "Er lächelte nie dabei. Gerade das machte die Leute verrückt vor Lachen."}, "gerlind": {"h": "Der Zaun", "s": ["Zwei Männer standen in Gerlinds Langhaus und stritten über einen Zaun. Der eine sagte, er stehe zwei Fuß zu weit links. Der andere sagte, er stehe genau da, wo sein Vater ihn hingestellt habe, und dessen Vater auch.", "Gerlind schälte Rüben.", "Sie schälte, während die beiden lauter wurden, und sie schälte, während der eine mit der Faust auf den Tisch schlug, und sie schälte noch, als den beiden die Worte ausgingen und nur noch das Feuer knackte.", "Dann legte sie das Messer hin.", "»Ihr reißt ihn morgen gemeinsam ab«, sagte sie. »Und baut ihn gemeinsam neu. Genau in die Mitte. Wer zuerst seine Hälfte fertig hat, bekommt von mir ein Fass Bier.«", "Die beiden sahen sich an.", "Am Abend stand der Zaun, so gerade wie keiner sonst in Kaltenbrück, und die beiden saßen auf ihm und tranken das Bier zusammen, weil keiner zugeben wollte, dass der andere schneller gewesen war.", "Gerlind hatte nie gesagt, wer es trinken sollte, wenn beide gleichzeitig fertig wurden."], "z": "Gerlind schälte Rüben."}, "anselm": {"h": "Sieben Kerzen", "s": ["Der Wind kam in der Nacht durch jede Naht des Andachtszeltes, und sieben Mal blies er die Kerze vor dem Dreizweig aus. Sieben Mal stand Anselm auf, nahm einen Span aus der Glut und zündete sie wieder an.", "Beim achten Mal blieb er sitzen.", "»Ich weiß nicht, ob du mich hörst«, sagte er leise zu dem kleinen hölzernen Zeichen auf dem Altar. Baum, Flamme, Licht. »Ich weiß es an den meisten Tagen nicht. Ich zünde sie trotzdem an.«", "Draußen knirschte Schnee. Ein kleines Mädchen schob sich durch den Eingang, eine Hand voll Fichtenzweig, das Gesicht rot vor Kälte.", "»Für den Baum«, sagte sie. »Weil er doch drinnen keinen hat.«", "Anselm stellte den Zweig in einen Tonbecher neben das Zeichen. Dann stand er auf, ein achtes Mal, und zündete die Kerze an.", "Diesmal ließ der Wind sie brennen, bis es hell wurde. Anselm hätte nicht sagen können, ob das ein Zeichen war. Aber er hatte aufgehört, das wissen zu müssen."], "z": "»Ich weiß es an den meisten Tagen nicht. Ich zünde sie trotzdem an.«"}, "torben": {"h": "Holz hält", "s": ["Hinter der Palisade übte Torben mit den Jungen aus dem Dorf die Linie. Schild an Schild, Schulter an Schulter, und wer zurückwich, musste von vorn anfangen.", "Einer wich immer zurück. Er war der Kleinste, und er zitterte, sobald Torben nur in seine Richtung sah.", "Am dritten Abend blieb Torben vor ihm stehen. Der Junge hob den Schild bis vor die Nase, als wolle er sich dahinter verstecken.", "Torben klopfte mit seiner Hand aus Holz gegen das Schild. Ein dumpfer, satter Klang.", "»Hörst du das?«", "Der Junge nickte.", "»Holz«, sagte Torben. »Dein Schild ist aus Holz. Meine Hand ist aus Holz. Die Palisade ist aus Holz. Auf dieser Insel hält das Eisen nicht, Junge. Aber Holz hält.« Er klopfte noch einmal. »Und du hältst auch. Du weißt es nur noch nicht.«", "Am nächsten Morgen stand der Junge als Erster in der Linie, und er wich keinen Schritt.", "Torben sagte nichts dazu. Er nickte nur, einmal, und das war mehr, als die meisten je von ihm bekamen."], "z": "»Auf dieser Insel hält das Eisen nicht, Junge. Aber Holz hält.«"}};
 const Q=[
  ["Ein Abend im Rostigen Krug. Wo findet man dich?",[
-  ["Am Tisch in der Mitte, mit einem Fass, das ich selbst hergetragen habe.",{hagal:2,torben:1}],
-  ["In der Ecke, mit dem Rücken zur Wand. Ich zähle die Ausgänge.",{ylva:2,runa:1}],
-  ["Gar nicht. Im Heilhaus wartet jemand mit Fieber.",{liv:2,anselm:1}],
-  ["Am Feuer, wo die Alten erzählen, wie es früher war.",{gerlind:2,arne:1}]]],
+  ["Am Tisch in der Mitte. Das Fass habe ich selbst hergetragen.",{hagal:2,torben:1}],
+  ["In der Ecke, mit dem Rücken zur Wand. Ich weiß, wer hier wem Geld schuldet.",{ylva:2,runa:1}],
+  ["Gar nicht. Im Heilhaus liegt jemand mit Fieber.",{liv:2,anselm:1}],
+  ["Am Feuer bei den Alten. Ich höre zu, wie es früher war.",{gerlind:2,arne:1}]]],
  ["Die Toten kommen aus dem Nebel. Was tust du?",[
-  ["Ich stehe als Erste vorne. Zwei Klingen, kein Schild.",{ylva:2,hagal:1}],
+  ["Ich stürme nach vorne. Wer zögert, hat schon verloren.",{ylva:2,hagal:1}],
   ["Ich halte die Linie. Keinen Schritt zurück.",{torben:2,arne:1}],
-  ["Ich zähle die Pfeile und verschwende keinen einzigen.",{runa:2,torben:1}],
+  ["Ich gehe auf die Palisade, zähle meine Pfeile und verschwende keinen.",{runa:2,torben:1}],
   ["Ich bleibe hinter dem Tor und halte die Verwundeten am Leben.",{liv:2,anselm:1}]]],
  ["Was trägst du immer bei dir?",[
-  ["Einen hölzernen Dreizweig.",{anselm:2,liv:1}],
-  ["Ein Birkenrindenbuch und etwas zum Schreiben.",{runa:2,gerlind:1}],
-  ["Eine Kette aus schwarzem Erz.",{gerlind:2,torben:1}],
-  ["Klingen, die nicht rosten.",{ylva:2,hagal:1}]]],
+  ["Etwas Geweihtes, aus Holz geschnitzt.",{anselm:2,liv:1}],
+  ["Ein Stück Birkenrinde und etwas zum Ritzen.",{runa:2,gerlind:1}],
+  ["Ein altes Erbstück, das mir Gewicht gibt, wenn ich spreche.",{gerlind:2,torben:1}],
+  ["Eine Kiste mit Dingen meiner Mutter, die ich nie ganz ausgeräumt habe.",{arne:2,ylva:1}]]],
  ["Was ist deine größte Stärke?",[
   ["Ich bleibe ruhig, wenn alle anderen schreien.",{liv:2,gerlind:1}],
   ["Ich mache weiter, wenn alle anderen aufgeben.",{torben:2,runa:1}],
@@ -411,38 +412,42 @@ const Q=[
   ["Der Schweigende Ring, tief im Alten Wald.",{arne:2,liv:1}],
   ["Die Klippen über der Nebelsee.",{ylva:2,hagal:1}],
   ["Die Nordweide im Morgennebel.",{runa:2,arne:1}],
-  ["Der Dorfplatz von Kaltenbrück, mitten unter den Leuten.",{gerlind:2,anselm:1}]]],
+  ["Ein stilles Haus mit offener Tür, in das jeder kommen darf.",{anselm:2,hagal:1}]]],
  ["Jemand hat dich betrogen. Was jetzt?",[
   ["Er zahlt. Mit Zinsen.",{ylva:2,runa:1}],
   ["Ich sage lange nichts. Aber ich vergesse auch nichts.",{hagal:2,arne:1}],
   ["Ich verzeihe ihm. Das ist schwerer als jede Rache.",{anselm:2,liv:1}],
   ["Ich rufe alle zusammen, und wir reden, bis es geklärt ist.",{gerlind:2,torben:1}]]],
  ["Was macht dir Angst?",[
-  ["Dass ich verliere, was in mir ist, und es mich führt.",{arne:2,ylva:1}],
+  ["Dass das Wilde in mir eines Tages die Führung übernimmt.",{arne:2,ylva:1}],
   ["Dass mein Glaube nicht reicht.",{anselm:2,gerlind:1}],
-  ["Dass ich jemanden nicht retten kann.",{liv:2,torben:1}],
+  ["Dass ich die im Stich lasse, die hinter mir stehen.",{torben:2,liv:1}],
   ["Dass ich mich verzähle, wenn es darauf ankommt.",{runa:2,hagal:1}]]],
  ["Was sagen die anderen über dich?",[
-  ["„Auf den ist Verlass.“",{torben:2,gerlind:1}],
-  ["„Man hört ihn, bevor man ihn sieht.“",{hagal:2,ylva:1}],
-  ["„Der Wald redet mit ihm.“",{arne:2,liv:1}],
-  ["„Ohne sie fiele hier alles auseinander.“",{gerlind:2,runa:1}]]],
+  ["„Auf dich ist Verlass.“",{torben:2,gerlind:1}],
+  ["„Dich hört man, bevor man dich sieht.“",{hagal:2,ylva:1}],
+  ["„Wenn du sprichst, hören alle zu.“",{gerlind:2,anselm:1}],
+  ["„Du siehst Dinge, die sonst keiner sieht.“",{liv:2,arne:1}]]],
  ["Wähle ein Tier.",[
   ["Den Bären.",{arne:2,torben:1}],
   ["Den Waschbären.",{ylva:2,runa:1}],
   ["Den Wolf.",{hagal:2,gerlind:1}],
   ["Die Hirschkuh.",{liv:2,anselm:1}]]]
 ];
-const MAX={};Q.forEach(q=>Object.keys(C).forEach(k=>MAX[k]=(MAX[k]||0)+Math.max(0,...q[1].map(a=>a[1][k]||0))));
+// Gewichte so abgestimmt, dass jede Figur bei allen 262.144 Antwortkombinationen etwa gleich oft herauskommt (11,7–13,3 %)
+const F={arne:.851,ylva:.8561,liv:.859,runa:1,hagal:.8585,gerlind:.9961,anselm:.9941,torben:.9953};
 const box=document.getElementById("qzbox"),AMZ="https://www.amazon.de/dp/B0HPGRR3NC",URL0="https://nordgrimmsaga.de/#quiz";
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let step=0,score={},card=null;
-function start(){box.innerHTML=`<p>Neun Fragen, acht mögliche Figuren aus der Nordgrimm Saga. Am Ende bekommst du ein Bild zum Teilen. Keine Spoiler: Alle Figuren kennst du aus Band 1 und 2.</p><button class="btn main" id="qzgo">Quiz starten</button>`+(LS("ng-quiz")&&C[LS("ng-quiz")]?` <button class="btn" id="qzlast">Mein letztes Ergebnis</button>`:"")}
-function ask(){const[q,a]=Q[step];box.innerHTML=`<div class="qz-step">Frage ${step+1} von ${Q.length}</div><div class="qz-bar"><i style="width:${step/Q.length*100}%"></i></div><p class="qz-q">${q}</p><div class="qz-a">${a.map((x,i)=>`<button data-qa="${i}">${x[0]}</button>`).join("")}</div>`}
-function pick(i){const w=Q[step][1][i][1];for(const k in w)score[k]=(score[k]||0)+w[k];step++;if(step<Q.length)ask();else{const r={};for(const k in C)r[k]=(score[k]||0)/MAX[k]+Math.random()*1e-3;const best=Object.keys(C).sort((a,b)=>r[b]-r[a])[0];LS("ng-quiz",best);result(best)}}
+function start(){box.innerHTML=`<p>Neun Fragen, acht mögliche Figuren aus der Nordgrimm Saga. Antworte aus dem Bauch heraus. Am Ende bekommst du ein Bild zum Teilen. Achtung: Das Ergebnis verrät auch, was deine Figur später in der Saga erlebt.</p><button class="btn main" id="qzgo">Quiz starten</button>`+(LS("ng-quiz")&&C[LS("ng-quiz")]?` <button class="btn" id="qzlast">Mein letztes Ergebnis</button>`:"")}
+let ord=[],hist=[];
+function shuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function top(){const q=document.getElementById("quiz");if(q.getBoundingClientRect().top<0)q.scrollIntoView({block:"start"})}
+function ask(){const[q,a]=Q[step];ord=shuf(a.length);box.innerHTML=`<div class="qz-step">Frage ${step+1} von ${Q.length}</div><div class="qz-bar"><i style="width:${step/Q.length*100}%"></i></div><p class="qz-q">${q}</p><div class="qz-a">${ord.map(i=>`<button data-qa="${i}">${a[i][0]}</button>`).join("")}</div>`+(step?`<button class="qz-back" id="qzback">← Zurück</button>`:"");if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();top()}
+function pick(i){hist.push(i);const w=Q[step][1][i][1];for(const k in w)score[k]=(score[k]||0)+w[k];step++;if(step<Q.length)ask();else{const r={};for(const k in C)r[k]=(score[k]||0)*F[k]+Math.random()*1e-6;const best=Object.keys(C).sort((a,b)=>r[b]-r[a])[0];LS("ng-quiz",best);result(best);top()}}
 function txt(k){const c=C[k];return `Ich bin ${c.n}, ${c.t.replace(/^Der |^Die /,m=>m.toLowerCase())}! Welcher Nordgrimm-Charakter bist du? ${URL0}`}
 function result(k){const c=C[k];card=null;
- box.innerHTML=`<div class="qz-res"><img id="qzimg" alt="Dein Ergebnis als Bild: ${c.n}, ${c.t}" src="bilder/quiz/fig_${k}.jpg"><div><div class="qz-step">Du bist</div><h4>${c.n}</h4><div class="qz-t">${c.t}</div><dl class="qz-wg"><dt>Wohnt</dt><dd>${WG[k].w}</dd><dt>Hat getan</dt><dd>${WG[k].g}</dd></dl><div class="qz-spo">Enthält Spoiler aus der ganzen Saga</div><p>${c.d}</p><ul>${c.k.map(x=>`<li>${x}</li>`).join("")}</ul><div class="qz-sz"><div class="qz-step">Eine Szene, die in keinem Buch steht</div><img class="qz-ort" src="bilder/${c.img}.jpg" alt=""><h5>${SZ[k].h}</h5>${SZ[k].s.map(x=>`<p>${x}</p>`).join("")}</div><p class="qz-note">${c.n} triffst du ${c.b===1?"gleich in Band 1, „Der Bär von Nordgrimm“":"in Band 2, „Ylva – Die Schattenflüsterin“"}.</p><div class="extra"><button class="btn main" id="qzshare">Ergebnis teilen</button><button class="btn" id="qzsave">Bild speichern</button><button class="btn" id="qzcopy">Text kopieren</button></div><div class="extra"><a class="btn main" href="${AMZ}">Band 1 bei Amazon lesen</a><button class="btn" id="qzagain">Nochmal spielen</button></div><p class="qz-note" id="qzmsg" aria-live="polite"></p></div></div>`;
+ box.innerHTML=`<div class="qz-res"><img id="qzimg" alt="Dein Ergebnis als Bild: ${c.n}, ${c.t}" src="bilder/quiz/fig_${k}.jpg"><div><div class="qz-step">Du bist</div><h4>${c.n}</h4><div class="qz-t">${c.t}</div><dl class="qz-wg"><dt>Wohnt</dt><dd>${WG[k].w}</dd><dt>Hat getan</dt><dd>${WG[k].g}</dd></dl><div class="qz-spo">Enthält Spoiler aus der ganzen Saga</div><p>${c.d}</p><ul>${c.k.map(x=>`<li>${x}</li>`).join("")}</ul><div class="qz-sz"><div class="qz-step">Eine Szene, die in keinem Buch steht</div><img class="qz-ort" src="bilder/${c.img}.jpg" alt=""><h5>${SZ[k].h}</h5>${SZ[k].s.map(x=>`<p>${x}</p>`).join("")}</div><p class="qz-note">${c.n} triffst du ${c.b===1?"gleich in Band 1, „Der Bär von Nordgrimm“":"in Band 2, „Ylva – Die Schattenflüsterin“"}.</p><div class="extra"><button class="btn main" id="qzshare">Ergebnis teilen</button><button class="btn" id="qzsave">Bild speichern</button><button class="btn" id="qzcopy">Text kopieren</button></div><div class="extra"><a class="btn main" href="${AMZ}" target="_blank" rel="noopener">Band 1 bei Amazon lesen</a><button class="btn" id="qzagain">Nochmal spielen</button></div><p class="qz-note" id="qzmsg" aria-live="polite"></p></div></div>`;
  makeCard(k).then(b=>{card=b;const im=document.getElementById("qzimg");if(im&&b)im.src=URL.createObjectURL(b)})}
 function wrapT(x,s,maxW){const w=s.split(" "),L=[];let l="";for(const t of w){const n=l?l+" "+t:t;if(x.measureText(n).width>maxW&&l){L.push(l);l=t}else l=n}if(l)L.push(l);return L}
 async function makeCard(k){const c=C[k],W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
@@ -469,8 +474,9 @@ function save(k){if(!card)return msg("Das Bild wird noch erstellt, einen Moment.
 async function share(k){const t=txt(k);try{if(card){const f=new File([card],`Nordgrimm_${C[k].n.split(" ")[0]}.png`,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}}if(navigator.share){await navigator.share({text:t,url:URL0});return}}catch(e){if(e&&e.name==="AbortError")return}save(k);copy(k)}
 async function copy(k){try{await navigator.clipboard.writeText(txt(k));msg("Text kopiert. Füge ihn zusammen mit dem Bild in deinen Beitrag ein.")}catch(e){msg(txt(k))}}
 box.addEventListener("click",e=>{const t=e.target,k=LS("ng-quiz");
- if(t.closest("#qzgo")||t.closest("#qzagain")){step=0;score={};ask();document.getElementById("quiz").scrollIntoView({behavior:"smooth",block:"start"});return}
- if(t.closest("#qzlast")){result(k);return}
+ if(t.closest("#qzback")){const i=hist.pop();step--;const w=Q[step][1][i][1];for(const k in w)score[k]-=w[k];ask();return}
+ if(t.closest("#qzgo")||t.closest("#qzagain")){step=0;score={};hist=[];ask();document.getElementById("quiz").scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(t.closest("#qzlast")){result(k);top();return}
  const a=t.closest("[data-qa]");if(a){pick(+a.dataset.qa);return}
  if(t.closest("#qzshare"))share(k);if(t.closest("#qzsave"))save(k);if(t.closest("#qzcopy"))copy(k)});
 start();
