@@ -112,6 +112,24 @@ footer{padding:20px max(4vw,16px) 36px;color:var(--dim);font-size:16px;border-to
  .close{display:inline-flex;position:absolute;top:10px;right:10px;background:#11191dd9;z-index:2}
 }
 @media(prefers-reduced-motion:reduce){aside{transition:none}}
+.quiz{padding:22px max(4vw,16px) 26px;border-top:1px solid var(--line);scroll-margin-top:10px}
+.quiz h3{font-size:22px;color:var(--gold);margin-bottom:10px}
+#qzbox{max-width:760px}
+#qzbox p{margin:0 0 12px}
+.qz-step{color:var(--ember);font:600 16px "Cormorant Garamond",serif;margin-bottom:4px}
+.qz-bar{height:3px;background:#2a3236;margin:0 0 14px}.qz-bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qz-q{font:700 clamp(21px,3vw,26px)/1.2 Cinzel,Georgia,serif;color:var(--ink);margin:0 0 14px}
+.qz-a{display:grid;gap:8px}
+.qz-a button{text-align:left;min-height:52px;padding:10px 16px;border:1px solid #3d4038;background:#141c20;color:var(--ink);font:500 19px/1.3 "Cormorant Garamond",serif;border-radius:3px;cursor:pointer}
+.qz-a button:hover{border-color:var(--gold)}
+.qz-a button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.qz-res{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.qz-res img{width:100%;display:block;border:1px solid var(--gold)}
+.qz-res h4{font:700 clamp(28px,4vw,38px)/1.05 Cinzel,Georgia,serif;color:var(--gold);margin:2px 0 4px}
+.qz-res .qz-t{color:var(--ember);font:600 18px "Cormorant Garamond",serif;margin-bottom:10px}
+.qz-res ul{margin:0 0 12px;padding-left:20px;color:var(--dim)}
+.qz-note{font-size:16px;color:var(--dim)}
+@media(max-width:699px){.qz-res{grid-template-columns:minmax(0,1fr)}.qz-res img{max-width:360px}}
 </style>
 </head>
 <body>
@@ -122,6 +140,7 @@ footer{padding:20px max(4vw,16px) 36px;color:var(--dim);font-size:16px;border-to
  </div>
  <div class="links">
   <a class="btn main" href="https://www.amazon.de/dp/B0HPGRR3NC">Die Saga bei Amazon</a>
+  <a class="btn" href="#quiz">Welcher Charakter bist du?</a>
   <a class="btn" href="https://www.youtube.com/channel/UCr4OOOpLdVDtOAzWzcMoMQQ">Musik auf YouTube</a>
   <a class="btn" href="https://www.instagram.com/nordgrimmsaga">Instagram</a>
  </div>
@@ -135,6 +154,7 @@ footer{padding:20px max(4vw,16px) 36px;color:var(--dim);font-size:16px;border-to
  </div>
  <aside id="panel" aria-live="polite"><div class="panel" id="pin"></div></aside>
 </main>
+<section class="quiz" id="quiz" aria-labelledby="qz-h"><h3 id="qz-h">Welcher Nordgrimm-Charakter bist du?</h3><div id="qzbox"></div></section>
 <section class="runes"><h3>Die verborgenen Runen</h3><p id="runecount">Sechs Runen sind irgendwo auf der Karte versteckt. Halte die Augen offen.</p><div id="runecard"></div></section>
 <section class="list" id="list"></section>
 <footer>Die Lage der Orte folgt der Nordgrimm-Weltbibel. Karte, Bilder und Songs aus der Welt der Saga. Die Nordgrimm Saga von Marc König.</footer>
@@ -331,6 +351,125 @@ render();
 const h0=location.hash.slice(1),p0=P.find(p=>p.id===h0);if(p0){if(!p0.off&&mob())setVB(aim(p0));show(h0)}
 addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(P.some(p=>p.id===k)&&k!==cur)go(k)});
 requestAnimationFrame(()=>{if(wrap.scrollWidth>wrap.clientWidth)wrap.scrollLeft=(wrap.scrollWidth-wrap.clientWidth)*.5});
+}
+</script>
+<script>
+{
+/* Charakter-Quiz: nur Figuren und Fakten aus Band 1 und 2, keine Schicksale */
+const C={
+ arne:{n:"Arne Wolfsbrandt",t:"Der Bär von Nordgrimm",b:1,img:"nordweide",
+  d:"Du kommst von weit her und trägst mehr in dir, als die anderen ahnen. In dir schläft etwas Wildes, und du lernst, es zu führen, statt dich von ihm führen zu lassen. Wenn es darauf ankommt, stehst du da, wo die anderen nicht mehr stehen können.",
+  k:["ruhig, bis es nicht mehr geht","stark, aber nicht grausam","dem Alten Wald näher als jedem Dorf"]},
+ ylva:{n:"Ylva",t:"Die Schattenflüsterin",b:2,img:"brudersteine",
+  d:"Rote Haare, geflochten wie bei den alten Kriegern, ein Fell über der Schulter und zwei Schattenklingen, die nicht rosten. Du stehst immer als Erste in der Schlacht, ohne Schild. Du stiehlst, du verleihst Kupfer zu Wucherzinsen und du bist zornig, aber wen du liebst, den lässt du nie im Stich.",
+  k:["zornig und treu zugleich","flink über jedes Dach","Krafttier: der Waschbär"]},
+ liv:{n:"Liv",t:"Die Heilerin",b:1,img:"ringweg",
+  d:"Du siehst Zeichen, die sonst niemand sieht, und du sagst meistens genau das Richtige, auch wenn es manche ärgert. Im Heilhaus riecht es nach Essig und Thymian, und du schiebst jeden zur Seite, der im Weg steht. Und du denkst immer an Brot und Käse.",
+  k:["ruhig, wenn alle schreien","hört zu, bevor sie urteilt","führt andere auf Wegen, die nur sie sieht"]},
+ runa:{n:"Runa",t:"Die Zählerin",b:1,img:"eiche",
+  d:"Du zählst alles: Pfeile, Schritte, Rinder, Tage. Wer zählt, irrt sich nicht. Du redest wenig, hebst zum Gruß nur einen Arm und triffst, was du triffst. Draußen auf der Nordweide, im Morgennebel, bist du zu Hause.",
+  k:["genau bis zum letzten Pfeil","wenige Worte, kein einziges zu viel","ein Birkenrindenbuch immer dabei"]},
+ hagal:{n:"Hagal",t:"Der Krieger von der Skarnküste",b:1,img:"skarnboot",
+  d:"Du kommst von der Skarnküste, wo die Langschiffe Wolfsköpfe tragen. Du sprichst in kurzen, schweren Sätzen, lächelst selten und erzählst trotzdem die besten Geschichten im Rostigen Krug, ob sie stimmen oder nicht. Wer mit dir kämpft, hat einen Freund fürs Leben.",
+  k:["trägt ein Fass Bier allein den ganzen Weg","lacht selten, aber laut","Krafttier: der Wolf"]},
+ gerlind:{n:"Gerlind",t:"Die Älteste von Kaltenbrück",b:1,img:"ring",
+  d:"Grauer Zopf, ein Kleid aus grauer Wolle, die Kette aus schwarzem Erz, wenn du als Älteste sprichst. Deine Tür steht offen, auch wenn Schnee in der Luft liegt. Du kennst die alten Zeichen und die alten Wege, und ohne dich fiele das Dorf auseinander.",
+  k:["streng, aber gerecht","kennt den Weg zum Ring","schält Rüben, während sie Entscheidungen trifft"]},
+ anselm:{n:"Anselm",t:"Der Priester vom Lichtbaum",b:1,img:"bucht",
+  d:"Weiße Kutte, ein hölzerner Dreizweig, und ein Glaube an Baum, Flamme und Licht. Du betest für die, die nicht mehr beten können, und du zweifelst dabei, wie jeder ehrliche Mensch. Und du weißt, wann man besser schweigt.",
+  k:["glaubt, wenn keiner mehr glaubt","zweifelt ehrlich","weiß, wann Schweigen besser ist als Predigen"]},
+ torben:{n:"Torben Eichenhand",t:"Der Mann mit der Hand aus Holz",b:1,img:"schmiede",
+  d:"Eine Hand hast du verloren, eine aus Holz trägst du an ihrer Stelle, und keiner hat dich je darüber klagen hören. Du stellst dich in die Linie und weichst keinen Schritt. Du bist der, auf den die Jungen schauen, wenn sie Angst haben.",
+  k:["standhaft wie eine Eiche","verlässlich, Tag und Nacht","ein roter Mantel, den jeder kennt"]}
+};
+const Q=[
+ ["Ein Abend im Rostigen Krug. Wo findet man dich?",[
+  ["Am Tisch in der Mitte, mit einem Fass, das ich selbst hergetragen habe.",{hagal:2,torben:1}],
+  ["In der Ecke, mit dem Rücken zur Wand. Ich zähle die Ausgänge.",{ylva:2,runa:1}],
+  ["Gar nicht. Im Heilhaus wartet jemand mit Fieber.",{liv:2,anselm:1}],
+  ["Am Feuer, wo die Alten erzählen, wie es früher war.",{gerlind:2,arne:1}]]],
+ ["Die Toten kommen aus dem Nebel. Was tust du?",[
+  ["Ich stehe als Erste vorne. Zwei Klingen, kein Schild.",{ylva:2,hagal:1}],
+  ["Ich halte die Linie. Keinen Schritt zurück.",{torben:2,arne:1}],
+  ["Ich zähle die Pfeile und verschwende keinen einzigen.",{runa:2,torben:1}],
+  ["Ich bleibe hinter dem Tor und halte die Verwundeten am Leben.",{liv:2,anselm:1}]]],
+ ["Was trägst du immer bei dir?",[
+  ["Einen hölzernen Dreizweig.",{anselm:2,liv:1}],
+  ["Ein Birkenrindenbuch und etwas zum Schreiben.",{runa:2,gerlind:1}],
+  ["Eine Kette aus schwarzem Erz.",{gerlind:2,torben:1}],
+  ["Klingen, die nicht rosten.",{ylva:2,hagal:1}]]],
+ ["Was ist deine größte Stärke?",[
+  ["Ich bleibe ruhig, wenn alle anderen schreien.",{liv:2,gerlind:1}],
+  ["Ich mache weiter, wenn alle anderen aufgeben.",{torben:2,runa:1}],
+  ["In mir schläft etwas Wildes, und ich lerne, es zu führen.",{arne:2,ylva:1}],
+  ["Mein Humor geht auch im Dunkeln nicht aus.",{hagal:2,anselm:1}]]],
+ ["Welcher Ort ruft dich?",[
+  ["Der Schweigende Ring, tief im Alten Wald.",{arne:2,liv:1}],
+  ["Die Klippen über der Nebelsee.",{ylva:2,hagal:1}],
+  ["Die Nordweide im Morgennebel.",{runa:2,arne:1}],
+  ["Der Dorfplatz von Kaltenbrück, mitten unter den Leuten.",{gerlind:2,anselm:1}]]],
+ ["Jemand hat dich betrogen. Was jetzt?",[
+  ["Er zahlt. Mit Zinsen.",{ylva:2,runa:1}],
+  ["Ich sage lange nichts. Aber ich vergesse auch nichts.",{hagal:2,arne:1}],
+  ["Ich verzeihe ihm. Das ist schwerer als jede Rache.",{anselm:2,liv:1}],
+  ["Ich rufe alle zusammen, und wir reden, bis es geklärt ist.",{gerlind:2,torben:1}]]],
+ ["Was macht dir Angst?",[
+  ["Dass ich verliere, was in mir ist, und es mich führt.",{arne:2,ylva:1}],
+  ["Dass mein Glaube nicht reicht.",{anselm:2,gerlind:1}],
+  ["Dass ich jemanden nicht retten kann.",{liv:2,torben:1}],
+  ["Dass ich mich verzähle, wenn es darauf ankommt.",{runa:2,hagal:1}]]],
+ ["Was sagen die anderen über dich?",[
+  ["„Auf den ist Verlass.“",{torben:2,gerlind:1}],
+  ["„Man hört ihn, bevor man ihn sieht.“",{hagal:2,ylva:1}],
+  ["„Der Wald redet mit ihm.“",{arne:2,liv:1}],
+  ["„Ohne sie fiele hier alles auseinander.“",{gerlind:2,runa:1}]]],
+ ["Wähle ein Tier.",[
+  ["Den Bären.",{arne:2,torben:1}],
+  ["Den Waschbären.",{ylva:2,runa:1}],
+  ["Den Wolf.",{hagal:2,gerlind:1}],
+  ["Die Hirschkuh.",{liv:2,anselm:1}]]]
+];
+const MAX={};Q.forEach(q=>Object.keys(C).forEach(k=>MAX[k]=(MAX[k]||0)+Math.max(0,...q[1].map(a=>a[1][k]||0))));
+const box=document.getElementById("qzbox"),AMZ="https://www.amazon.de/dp/B0HPGRR3NC",URL0="https://nordgrimmsaga.de/#quiz";
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let step=0,score={},card=null;
+function start(){box.innerHTML=`<p>Neun Fragen, acht mögliche Figuren aus der Nordgrimm Saga. Am Ende bekommst du ein Bild zum Teilen. Keine Spoiler: Alle Figuren kennst du aus Band 1 und 2.</p><button class="btn main" id="qzgo">Quiz starten</button>`+(LS("ng-quiz")&&C[LS("ng-quiz")]?` <button class="btn" id="qzlast">Mein letztes Ergebnis</button>`:"")}
+function ask(){const[q,a]=Q[step];box.innerHTML=`<div class="qz-step">Frage ${step+1} von ${Q.length}</div><div class="qz-bar"><i style="width:${step/Q.length*100}%"></i></div><p class="qz-q">${q}</p><div class="qz-a">${a.map((x,i)=>`<button data-qa="${i}">${x[0]}</button>`).join("")}</div>`}
+function pick(i){const w=Q[step][1][i][1];for(const k in w)score[k]=(score[k]||0)+w[k];step++;if(step<Q.length)ask();else{const r={};for(const k in C)r[k]=(score[k]||0)/MAX[k]+Math.random()*1e-3;const best=Object.keys(C).sort((a,b)=>r[b]-r[a])[0];LS("ng-quiz",best);result(best)}}
+function txt(k){const c=C[k];return `Ich bin ${c.n}, ${c.t.replace(/^Der |^Die /,m=>m.toLowerCase())}! Welcher Nordgrimm-Charakter bist du? ${URL0}`}
+function result(k){const c=C[k];card=null;
+ box.innerHTML=`<div class="qz-res"><img id="qzimg" alt="Dein Ergebnis als Bild: ${c.n}, ${c.t}" src="bilder/${c.img}.jpg"><div><div class="qz-step">Du bist</div><h4>${c.n}</h4><div class="qz-t">${c.t}</div><p>${c.d}</p><ul>${c.k.map(x=>`<li>${x}</li>`).join("")}</ul><p class="qz-note">${c.n} triffst du ${c.b===1?"gleich in Band 1, „Der Bär von Nordgrimm“":"in Band 2, „Ylva – Die Schattenflüsterin“"}.</p><div class="extra"><button class="btn main" id="qzshare">Ergebnis teilen</button><button class="btn" id="qzsave">Bild speichern</button><button class="btn" id="qzcopy">Text kopieren</button></div><div class="extra"><a class="btn main" href="${AMZ}">Band 1 bei Amazon lesen</a><button class="btn" id="qzagain">Nochmal spielen</button></div><p class="qz-note" id="qzmsg" aria-live="polite"></p></div></div>`;
+ makeCard(k).then(b=>{card=b;const im=document.getElementById("qzimg");if(im&&b)im.src=URL.createObjectURL(b)})}
+function wrapT(x,s,maxW){const w=s.split(" "),L=[];let l="";for(const t of w){const n=l?l+" "+t:t;if(x.measureText(n).width>maxW&&l){L.push(l);l=t}else l=n}if(l)L.push(l);return L}
+async function makeCard(k){const c=C[k],W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
+ try{await Promise.all(["700 60px Cinzel","500 30px Cinzel","500 40px 'Cormorant Garamond'","italic 500 36px 'Cormorant Garamond'"].map(f=>document.fonts.load(f)))}catch(e){}
+ const img=new Image();img.src=`bilder/${c.img}.jpg`;try{await img.decode()}catch(e){}
+ x.fillStyle="#0b1216";x.fillRect(0,0,W,H);
+ if(img.naturalWidth){const s=Math.max(W/img.naturalWidth,H/img.naturalHeight),iw=img.naturalWidth*s,ih=img.naturalHeight*s;x.drawImage(img,(W-iw)/2,(H-ih)/2,iw,ih)}
+ let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"rgba(11,18,22,.55)");g.addColorStop(.3,"rgba(11,18,22,.1)");g.addColorStop(.52,"rgba(11,18,22,.7)");g.addColorStop(1,"rgba(11,18,22,.97)");x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle="#c9a45c";x.lineWidth=3;x.strokeRect(36,36,W-72,H-72);x.lineWidth=1;x.strokeRect(48,48,W-96,H-96);
+ x.textAlign="center";x.fillStyle="#c9a45c";x.font="500 30px Cinzel, Georgia, serif";x.fillText("DIE NORDGRIMM SAGA",W/2,118);
+ x.fillStyle="#ebe0c6";x.font="italic 500 40px 'Cormorant Garamond', Georgia, serif";x.fillText("Welcher Charakter bist du?",W/2,170);
+ x.font="500 42px 'Cormorant Garamond', Georgia, serif";x.fillStyle="#e0783a";x.fillText("Ich bin",W/2,720);
+ let fs=96;x.font=`700 ${fs}px Cinzel, Georgia, serif`;while(x.measureText(c.n).width>W-180&&fs>50){fs-=4;x.font=`700 ${fs}px Cinzel, Georgia, serif`}
+ x.fillStyle="#c9a45c";x.fillText(c.n,W/2,720+fs+6);let y=720+fs+70;
+ x.fillStyle="#ebe0c6";x.font="600 44px 'Cormorant Garamond', Georgia, serif";x.fillText(c.t,W/2,y);y+=70;
+ x.fillStyle="#c9a45c";x.fillRect(W/2-60,y-20,120,2);y+=40;
+ x.fillStyle="#d8ccb2";x.font="italic 500 34px 'Cormorant Garamond', Georgia, serif";
+ const first=c.d.split(/(?<=\.)\s/).slice(0,2).join(" ");wrapT(x,first,W-220).slice(0,4).forEach(l=>{x.fillText(l,W/2,y);y+=46});
+ x.fillStyle="#c9a45c";x.font="700 34px Cinzel, Georgia, serif";x.fillText("nordgrimmsaga.de",W/2,H-128);
+ x.fillStyle="#a89f8a";x.font="500 28px 'Cormorant Garamond', Georgia, serif";x.fillText("Band 1 „Der Bär von Nordgrimm“ bei Amazon · @nordgrimmsaga",W/2,H-82);
+ return new Promise(r=>cv.toBlob(r,"image/png"))}
+function msg(s){const m=document.getElementById("qzmsg");if(m)m.textContent=s}
+function save(k){if(!card)return msg("Das Bild wird noch erstellt, einen Moment.");const a=document.createElement("a");a.href=URL.createObjectURL(card);a.download=`Nordgrimm_${C[k].n.split(" ")[0]}.png`;document.body.appendChild(a);a.click();a.remove();msg("Bild gespeichert. Du kannst es jetzt in deiner Story oder deinem Beitrag teilen.")}
+async function share(k){const t=txt(k);try{if(card){const f=new File([card],`Nordgrimm_${C[k].n.split(" ")[0]}.png`,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}}if(navigator.share){await navigator.share({text:t,url:URL0});return}}catch(e){if(e&&e.name==="AbortError")return}save(k);copy(k)}
+async function copy(k){try{await navigator.clipboard.writeText(txt(k));msg("Text kopiert. Füge ihn zusammen mit dem Bild in deinen Beitrag ein.")}catch(e){msg(txt(k))}}
+box.addEventListener("click",e=>{const t=e.target,k=LS("ng-quiz");
+ if(t.closest("#qzgo")||t.closest("#qzagain")){step=0;score={};ask();document.getElementById("quiz").scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(t.closest("#qzlast")){result(k);return}
+ const a=t.closest("[data-qa]");if(a){pick(+a.dataset.qa);return}
+ if(t.closest("#qzshare"))share(k);if(t.closest("#qzsave"))save(k);if(t.closest("#qzcopy"))copy(k)});
+start();
 }
 </script>
 </body>
